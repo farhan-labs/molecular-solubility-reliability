@@ -1,0 +1,53 @@
+# Experimental Configuration for Low-Data Scaffold Generalization Study
+
+dataset:
+  raw_path: "data/raw/delaney-processed.csv"
+  processed_dir: "data/processed"
+  target_column: "measured log solubility in mols per litre"
+  forbidden_column: "ESOL predicted log solubility in mols per litre"
+
+splits:
+  catalog_path: "data/processed/splits/split_catalog.json"
+  manifest_path: "data/processed/splits/splits_manifest.json"
+  test_size: 226
+  test_size_margin: 5
+  training_sizes: [45, 90, 225, 451, 897]
+  n_draws_per_subsample: 3
+  split_types:
+    - "random"
+    - "scaffold_controlled"
+    - "scaffold_unrestricted_sensitivity"
+  n_seeds_per_type: 10
+
+features:
+  descriptors:
+    type: "rdkit_20"
+    count: 20
+  fingerprints:
+    type: "morgan"
+    radius: 2
+    n_bits: 2048
+
+models:
+  classical:
+    - "Dummy"
+    - "Ridge"
+    - "SVR"
+    - "RandomForest"
+    - "LightGBM"
+    - "MLP"
+  deep:
+    - "Chemprop"
+
+tuning:
+  arms:
+    - "tuned"     # 3-fold inner cross-validation for classical models
+    - "defaults"  # Frozen published defaults for all models
+
+execution:
+  results_dir: "results"
+  raw_results_file: "results/raw_results.csv"
+  predictions_dir: "results/predictions"
+  batch_size: 64
+  chemprop_epochs: 50
+  seed: 42

@@ -1,0 +1,16 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*~
+
+# Python caches & testing
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Training artifacts & large local scratch
+checkpoints/
+lightning_logs/
+*.ckpt
